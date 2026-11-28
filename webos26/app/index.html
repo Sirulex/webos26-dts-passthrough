@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DTS Passthrough</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="dts.png" alt="DTS" width="122" height="48">
+      <h1>HDMI passthrough</h1>
+      <p>LG G5 · webOS 26 · eARC</p>
+    </header>
+
+    <section class="overview" aria-label="Current state" aria-live="polite">
+      <div class="runtime">
+        <p class="label">Current state</p>
+        <p id="runtime" data-state="unknown">Checking…</p>
+        <p id="runtime-detail" class="detail"></p>
+      </div>
+      <div class="startup">
+        <p class="label">Automatic startup</p>
+        <p id="startup">Checking…</p>
+        <p id="startup-detail" class="detail"></p>
+      </div>
+    </section>
+
+    <div class="actions" aria-label="DTS controls">
+      <button type="button" id="activate" class="primary" aria-disabled="true">Activate</button>
+      <button type="button" id="deactivate" aria-disabled="true">Deactivate</button>
+      <button type="button" id="boot" aria-disabled="true">Install boot hook</button>
+    </div>
+
+    <p id="feedback" role="status" class="feedback"></p>
+    <p id="kernel" class="kernel"></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* Generated from the captured, unmodified 43.21.96 kernel (6.12.44-352). */
+#ifndef WEBOS26_TARGET_H
+#define WEBOS26_TARGET_H
+
+#define WEBOS26_RELEASE "6.12.44-352"
+#define WEBOS26_KERNEL_SHA256 \
+	"859189a41f6d3de71bfdd0bf47afaae257a539443e958c26f489d9e63c86dd5d"
+
+/* Raw AArch64 Image: _stext at file offset 0x10000, runtime 0xffffffc080098000. */
+#define DTS_SUPPORT_GATE 0xffffffc081056b38UL
+#define DTS_INSN_PATCH 0xffffffc0814cf84cUL
+#define DTS_SET_OUTPUT 0xffffffc08103bff4UL
+#define DTS_CB_OUTPUT_STATUS 0xffffffc081016700UL
+
+struct dts_target_check {
+	unsigned long addr;
+	unsigned char bytes[16];
+};
+
+static const struct dts_target_check webos26_checks[] = {
+	/* aud_hal_dts_supported: mov w0, #0; ret */
+	{DTS_SUPPORT_GATE, {0x00, 0x00, 0x80, 0x52, 0xc0, 0x03, 0x5f, 0xd6,
+			    0x3f, 0x23, 0x03, 0xd5, 0xff, 0x43, 0x05, 0xd1}},
+	/* aarch64_insn_patch_text: paciasp; stp x29, x30, [sp, #-0x30]! */
+	{DTS_INSN_PATCH, {0x3f, 0x23, 0x03, 0xd5, 0xfd, 0x7b, 0xbd, 0xa9,
+			  0xfd, 0x03, 0x00, 0x91, 0xe0, 0x87, 0x01, 0xa9}},
+	/* _set_output: paciasp; sub sp, sp, #0xb0; stp x29, x30, [sp, #0x30] */
+	{DTS_SET_OUTPUT, {0x3f, 0x23, 0x03, 0xd5, 0xff, 0xc3, 0x02, 0xd1,
+			  0xfd, 0x7b, 0x03, 0xa9, 0xfd, 0xc3, 0x00, 0x91}},
+	/* _cb_output_status: paciasp; sub sp, sp, #0x90; stp x29, x30, [sp, #0x20] */
+	{DTS_CB_OUTPUT_STATUS, {0x3f, 0x23, 0x03, 0xd5, 0xff, 0x43, 0x02, 0xd1,
+				0xfd, 0x7b, 0x02, 0xa9, 0xfd, 0x83, 0x00, 0x91}},
+};
+
+#endif

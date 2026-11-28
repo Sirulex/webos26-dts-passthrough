@@ -1,0 +1,12 @@
+{
+  "id": "io.github.sirulex.lgdtspassthrough",
+  "version": "0.1.0",
+  "vendor": "LG G5 DTS community project",
+  "type": "web",
+  "main": "index.html",
+  "title": "DTS Passthrough",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "requiredACG": ["lunabus.query"],
+  "resolution": "1920x1080"
+}

@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f7f4f1;
+  background: #0d0d0e;
+  font-size: clamp(16px, 1.4vw, 27px);
+}
+
+body { margin: 0; }
+
+main {
+  width: min(86vw, 1510px);
+  margin: auto;
+  padding: 8vh 0 6vh;
+}
+
+header img { display: block; object-fit: contain; object-position: left; }
+h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -.045em; line-height: 1.08; margin: .3em 0 .16em; }
+header p, .detail, .kernel { color: #bdb6b0; margin: 0; }
+
+.overview {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  margin-top: 1.8rem;
+  border: 1px solid #3b3734;
+  border-top: 3px solid #ff963e;
+  border-radius: .66rem;
+  background: #1c1917;
+}
+
+.overview > div { padding: 1.2rem 1.4rem; }
+.startup { border-left: 1px solid #3b3734; }
+.label { color: #e7d4c6; font-size: .85rem; margin: 0 0 .25em; }
+#runtime, #startup { font-weight: 660; line-height: 1.1; margin: 0 0 .35em; }
+#runtime { font-size: 2.15rem; letter-spacing: -.035em; }
+#startup { font-size: 1.45rem; }
+#runtime[data-state="active"] { color: #9ee0ad; }
+#runtime[data-state="incomplete"], #runtime[data-state="unsupported"] { color: #ffbb85; }
+.detail { min-height: 2.7em; }
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1.2rem;
+}
+
+button {
+  min-height: 2.9rem;
+  padding: .65rem 1rem;
+  border: 2px solid #564b43;
+  border-radius: .48rem;
+  background: #26211e;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button.primary { border-color: #ffa053; background: #ffa053; color: #21140c; }
+button[aria-disabled="true"] { border-color: #39332f; background: #1c1917; color: #b4aaa3; cursor: default; }
+button:focus { outline: 3px solid #fff4e7; outline-offset: 4px; }
+.feedback { min-height: 1.5em; margin: .85rem 0 .35rem; color: #efbf9e; overflow-wrap: anywhere; }
+.feedback[data-error="true"] { color: #ffc6b5; }
+.kernel { font-size: .8rem; }
+
+@media (max-width: 640px) {
+  main { padding-top: 5vh; }
+  .overview, .actions { grid-template-columns: 1fr; }
+  .startup { border-left: 0; border-top: 1px solid #3b3734; }
+  .detail { min-height: 0; }
+}
