@@ -2,6 +2,9 @@
 
 Restore compressed DTS and DTS-HD from **HDMI to eARC** on a rooted LG G5 running firmware **43.21.96** (`6.12.44-352`). The DTS Passthrough TV app shows the current state, activates or deactivates passthrough, and manages optional startup at boot.
 
+![DTS Passthrough app showing the current state, automatic startup, and activation controls](docs/app-screenshot.jpg)
+
+*App preview with simulated TV status.*
 DTS core at 48 kHz and DTS-HD at 192 kHz were verified on an LG OLED77G5RLA using HDMI 1 and a Samsung HW-Q950A over eARC. DTS:X object playback, other inputs, and cold boot through the app remain unverified. [Validation details](docs/validation.md)
 
 ## Build the TV app
